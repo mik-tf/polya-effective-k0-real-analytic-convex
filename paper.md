@@ -24,7 +24,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Pólya's conjecture; Dirichlet Laplacian; Weyl asymptotics; effective threshold; real-analytic convex domains; exterior scattering; complex scaling; Lean 4.
 
-*Version 1.0, 2026-12-20. This work is licensed under CC BY 4.0.*
+*Version 1.0.1, 2026-12-20. DOI: [10.5281/zenodo.25463532](https://doi.org/10.5281/zenodo.25463532). CC BY 4.0.*
 
 # Introduction, Geometric Parameters, and Main Result {#sec.intro}
 
@@ -645,7 +645,7 @@ For every bounded open strictly convex domain $\Omega \subset \mathbb{R}^d$ ($d 
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/polya-effective-k0-real-analytic-convex; the archived DOI is added in version 1.0.1. Table 4 summarizes the four directories of the companion archive.
+The code and data are archived at https://github.com/mik-tf/polya-effective-k0-real-analytic-convex (DOI: 10.5281/zenodo.25463532). Table 4 summarizes the four directories of the companion archive.
 
 | Directory | Contents |
 |------------|--------------------------------------------------------------------------|
