@@ -1,0 +1,21 @@
+C99 interval certifier and Hankel/Morawetz corroboration build and parity check
+
+[Certifier]
+Source: code/certify_effective_k0_c99.c
+Role: standalone outward-rounded IEEE-754 interval certifier (proof-supporting certificate; zero libm)
+Flags: -std=c99 -Wall -Wextra -Werror -frounding-math -fno-fast-math -ffp-contract=off -mno-fma -fno-builtin
+NEEDED(-O0)=libc.so.6
+NEEDED(-O2)=libc.so.6
+FMA=0 (objdump -d O0=0, O2=0)
+CERT_SHA256(-O0)=8044c72d79292ca50aa1f295c68d20a6f06c46a1064407a28069a061bc13d457
+CERT_SHA256(-O2)=8044c72d79292ca50aa1f295c68d20a6f06c46a1064407a28069a061bc13d457
+Parity: -O0 == -O2 (byte-identical)
+
+[Corroborator]
+Source: code/verify_effective_k0_hankel_morawetz.c
+Role: double-precision numerical corroboration (evidence only; uses -lm Bessel/Hankel functions)
+Flags: -std=c99 -Wall -Wextra -Werror -D_XOPEN_SOURCE=700 -ffp-contract=off -mno-fma -lm
+FMA=0 (objdump -d O0=0, O2=0)
+SHA256(-O0)=193e88147993677e04d04018e82f3a6f84d9b34ab81161f373e92ea3caace1c9
+SHA256(-O2)=193e88147993677e04d04018e82f3a6f84d9b34ab81161f373e92ea3caace1c9
+Parity: -O0 == -O2 (byte-identical)

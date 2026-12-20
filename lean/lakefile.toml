@@ -1,0 +1,6 @@
+name = "polya_effective_k0"
+version = "0.1.0"
+defaultTargets = ["PolyaEffectiveK0"]
+
+[[lean_lib]]
+name = "PolyaEffectiveK0"

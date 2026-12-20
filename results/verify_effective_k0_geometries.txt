@@ -1,0 +1,18 @@
+[1/3] Verifying Piece B mirror-law (double curvature phase) vs single-phase & shadow cancellation...
+    k= 40.0: mirror-law (mult=2) ||w||_L2 = 0.46398 (k^(1/2)*err = 2.9344) | single-phase (mult=1) ||w||_L2 = 0.52360
+    k= 80.0: mirror-law (mult=2) ||w||_L2 = 0.26425 (k^(1/2)*err = 2.3635) | single-phase (mult=1) ||w||_L2 = 0.42690
+    k=160.0: mirror-law (mult=2) ||w||_L2 = 0.18977 (k^(1/2)*err = 2.4004) | single-phase (mult=1) ||w||_L2 = 0.41605
+    k=320.0: mirror-law (mult=2) ||w||_L2 = 0.13691 (k^(1/2)*err = 2.4491) | single-phase (mult=1) ||w||_L2 = 0.41211
+    PASS: mirror-law decays at O(k^(-1/2)) (8x k ratio = 0.2951 vs 1/sqrt(8)=0.3536); single-phase stalls at O(1) (0.4121).
+[2/3] Verifying Link A Lie-ball containment |x_im|/dist(x_re, dOmega) < 1 on 2D ellipse & 3D ellipsoid...
+    PASS: max |x_im|/dist(x_re, dOmega) = 0.4200 (2D ellipse), 0.4209 (3D triaxial ellipsoid) < 0.45 < 1.0
+[3/3] Evaluating complete 5-component effective upper bound log10(K_0(Omega)) on 6 test bodies...
+    Body                          d   10K_1     K_B  K_init+e  K_A,err  K_B,err  log10(K0)
+    2D Unit Disk (r=1)            2    8.17   50.77    127.34    42.75    28.92     127.34
+    2D Ellipse (1, 0.7)           2    8.41   53.25    131.40    43.24    30.67     131.40
+    2D Ellipse (1, 0.5)           2    8.63   55.59    135.08    43.67    32.07     135.08
+    2D Quartic Oval               2    9.01   53.74    141.43    44.44    31.04     141.43
+    3D Unit Ball (r=1)            3    8.76   52.47     85.50    26.03    29.81      85.50
+    3D Ellipsoid (1, 0.8, 0.6)    3    9.28   56.01     90.48    26.56    32.39      90.48
+    PASS: All 6 test bodies yield complete, fully expanded 5-component upper bounds K_0(Omega).
+ALL GEOMETRY & BEAM NUMERICAL VERIFICATIONS PASSED.

@@ -1,0 +1,22 @@
+[1/5] P_2^+ interval certification (4096 cells): g'|_{[0,0.1]} >= 0.110055 (> 0.1), min g|_{[0.1,2pi]} >= 0.001004 (> 0.001) PASS
+[2/5] Lemma 1 interval certification: comm <= 18.0621 (< 19), C_1a <= 164.86 (< 200), C_1b <= 177.77 (< 200), R2 <= 2.1877 (< 2.19), min_iv_coer >= 2.1469 (> 1) PASS
+[3/5] Link D/E/F interval certification: sin(pi/8)-1e-4 >= 0.38258 (> 3/8), T_3_tail <= 0.00563 (< 0.01), 25/(50e) <= 0.18394, 30/(50e) <= 0.22073, omega_top/alpha_- >= 0.31409 (> 0.31 > c_hm=0.0476) PASS
+[4/5] Piece B & master margin interval certification: Q_2^+ offdiag <= 0.47750 (< 0.5), net margin in [-0.050000000000, -0.050000000000] (= -1/20) PASS
+[5/5] Self-certified geometric parameters & complete 5-component log10(K_0(Omega)) (all 6 bodies):
+    --- Certified Geometric Enclosures (outward-rounded decimals) ---
+    2D Unit Disk (r=1)         vol=[3.1415,3.1416] area=[6.2831,6.2832] rin>=1.0000 Rmax<=1.0000 kmin>=1.0000 kmax<=1.0000 M1<=0.00 M2<=0.00 rho=0.50 Mh<=0.1340
+    2D Ellipse (1, 0.7)        vol=[2.1991,2.1992] area=[5.3823,5.3824] rin>=0.6999 Rmax<=1.0000 kmin>=0.6999 kmax<=2.0409 M1<=2.16 M2<=13.01 rho=0.30 Mh<=0.1010
+    2D Ellipse (1, 0.5)        vol=[1.5707,1.5708] area=[4.8442,4.8443] rin>=0.5000 Rmax<=1.0000 kmin>=0.5000 kmax<=4.0000 M1<=10.74 M2<=144.02 rho=0.20 Mh<=0.0941
+    2D Quartic Oval            vol=[2.7608,2.7640] area=[5.9740,5.9787] rin>=0.8836 Rmax<=1.0000 kmin>=0.2744 kmax<=2.3454 M1<=5.40 M2<=52.85 rho=0.15 Mh<=0.2500
+    3D Unit Ball (r=1)         vol=[4.1887,4.1888] area=[12.5663,12.5664] rin>=1.0000 Rmax<=1.0000 kmin>=1.0000 kmax<=1.0000 M1<=0.00 M2<=0.00 rho=0.50 Mh<=0.2929
+    3D Ellipsoid (1, 0.8, 0.6) vol=[2.0106,2.0107] area=[7.7606,8.1967] rin>=0.5999 Rmax<=1.0000 kmin>=0.5999 kmax<=2.7778 M1<=7.41 M2<=154.94 rho=0.15 Mh<=0.0913
+    --- Certified 5-Component Thresholds (log10 upper bounds & full K_0 enclosure) ---
+    Body                        d   10K_1     K_B  K_init+e  K_A,err  K_B,err    Certified log10(K_0)
+    2D Unit Disk (r=1)          2    8.17   50.77    127.34    42.75    28.92 [ 127.3350,  127.3350]
+    2D Ellipse (1, 0.7)         2    8.41   53.25    131.40    43.24    30.67 [ 131.3987,  131.3987]
+    2D Ellipse (1, 0.5)         2    8.63   55.59    135.08    43.67    32.07 [ 135.0800,  135.0800]
+    2D Quartic Oval             2    9.01   53.74    141.43    44.44    31.04 [ 141.4290,  141.4293]
+    3D Unit Ball (r=1)          3    8.76   52.47     85.50    26.03    29.81 [  85.5006,   85.5006]
+    3D Ellipsoid (1, 0.8, 0.6)  3    9.28   56.01     90.49    26.58    32.39 [  90.4744,   90.4862]
+    PASS: All 6 benchmark 2D/3D bodies self-certified (geometry + all 5 K_0 components) in outward-rounded intervals.
+ALL 5 ZERO-LIBM ZERO-FMA C99 INTERVAL CERTIFICATION GATES PASSED.

@@ -1,0 +1,33 @@
+{
+  "title": "An Effective High-Frequency Threshold for the Dirichlet Pólya Inequality on Real-Analytic Strictly Convex Domains in All Dimensions",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/polya-effective-k0-real-analytic-convex",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "Let Omega in R^d (d >= 2) be a bounded open strictly convex domain with real-analytic boundary and explicit geometric and analyticity parameters (|Omega|, |dOmega|, r_in, R_max, kappa_min, kappa_max, M_1, M_2, rho, M_h). We establish an effective, zero-compactness high-frequency threshold K_0(Omega), assembled as an explicit maximum of five fully expanded component thresholds in terms of the ten domain parameters, such that N_D(Omega, k^2) <= W_d(Omega, k^2) - (1/20) B_d(Omega, k^2) < W_d(Omega, k^2) for every k >= K_0(Omega). The proof combines the exact Dirichlet inside-outside duality of Perreault (doi:10.5281/zenodo.25422489) with two self-contained effective estimates: an exterior scattering-phase upper bound proved via globally blended normal-coordinate complex scaling, an elementary cubic resonance-free resolvent bound, Lie-ball Stokes trace continuation, fixed-frequency Schatten-class Combes-Thomas telescoping, Nevanlinna's Two-Constants theorem, reality normalization at tau_0 = -k^2, and a heat-trace initial bound; and a C^3-only lower bound on the positive trace-class minorant Tr(Q_2^+(k)) (4 mean = 119/100) proved via mirror-law and shadow coherent-state beams, a weighted free outgoing resolvent split, and a self-contained all-dimension Morawetz-Rellich and Nicholson-Watson Hankel Dirichlet-to-Neumann inequality. Self-certifying all ten geometric parameters and evaluating all five fully expanded components in outward-rounded IEEE-754 interval arithmetic yields certified complete upper bounds log10 K_0(Omega) between 85.5 and 141.4 on six 2D and 3D benchmark bodies, confirming that K_0(Omega) is a genuine fully computable theoretical threshold rather than a small computational cutoff, and the real-analytic assumption meets a sharp barrier at Gevrey index s = 3/2. The algebraic, rational-arithmetic, and conditional five-component maximum assembly is machine-checked in standalone zero-Mathlib Lean 4 (PolyaEffectiveK0, 44 audited headline declarations out of 106 library theorems, standard kernel axioms only, zero sorry, leanchecker exit 0), supplemented by a zero-float exact-rational verifier and a standalone zero-libm, zero-FMA C99 interval certifier.",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Pólya's conjecture",
+    "Dirichlet Laplacian",
+    "Weyl asymptotics",
+    "effective threshold",
+    "real-analytic convex domains",
+    "exterior scattering",
+    "complex scaling",
+    "Lean 4"
+  ],
+  "language": "eng"
+}

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "An Effective High-Frequency Threshold for the Dirichlet Pólya Inequality on Real-Analytic Strictly Convex Domains in All Dimensions"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+date-released: "2026-12-20"
+version: "1.0"
+repository-code: "https://github.com/mik-tf/polya-effective-k0-real-analytic-convex"
+license: CC-BY-4.0
+keywords:
+  - "Pólya's conjecture"
+  - "Dirichlet Laplacian"
+  - "Weyl asymptotics"
+  - "effective threshold"
+  - "real-analytic convex domains"
+  - "exterior scattering"
+  - "complex scaling"
+  - "Lean 4"

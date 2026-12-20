@@ -1,0 +1,44 @@
+'PolyaEffectiveK0.p2_mean_identity' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.p2_four_mean_eq' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.p2_operator_coeff_sum' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.p2_at_zero' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.p2_positivity_margin_sq' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.cauchy_schwarz_2d' does not depend on any axioms
+'PolyaEffectiveK0.p2_second_factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaEffectiveK0.p2_nonneg_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaEffectiveK0.p2_fourier_expansion' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.link_e_choose_le' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.link_e_binom_sum_four_pow' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.link_f_n1_cauchy_factorial' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.lemma_b_commutator_lt_19' does not depend on any axioms
+'PolyaEffectiveK0.lemma_b_subcase_1a_coeff_lt_third' does not depend on any axioms
+'PolyaEffectiveK0.lemma_b_subcase_1a_Cstar_lt_200' does not depend on any axioms
+'PolyaEffectiveK0.lemma_b_subcase_1b_closure' does not depend on any axioms
+'PolyaEffectiveK0.lemma_b_region2_n7' does not depend on any axioms
+'PolyaEffectiveK0.link_e_n2_ratio_lt_one_fifth' does not depend on any axioms
+'PolyaEffectiveK0.link_e_n4_top_sector_in_elliptic' does not depend on any axioms
+'PolyaEffectiveK0.link_f_two_constants_prefactor' does not depend on any axioms
+'PolyaEffectiveK0.link_d_resolvent_factor_bound' does not depend on any axioms
+'PolyaEffectiveK0.link_d_free_resolvent_and_cutoff_bounds' does not depend on any axioms
+'PolyaEffectiveK0.link_e_full_wedge_ratio_lt_quarter' does not depend on any axioms
+'PolyaEffectiveK0.link_e_truncation_exp_margin' does not depend on any axioms
+'PolyaEffectiveK0.link_e_geom_series_L_ge_1' does not depend on any axioms
+'PolyaEffectiveK0.link_d_form_coercivity_real' does not depend on any axioms
+'PolyaEffectiveK0.link_e_cauchy_disk_re_w2' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.link_f_c_net_pos' depends on axioms: [propext]
+'PolyaEffectiveK0.piece_b_n11_slab_separation' does not depend on any axioms
+'PolyaEffectiveK0.piece_b_n17_cutoff_inside_omega' does not depend on any axioms
+'PolyaEffectiveK0.piece_b_n10_case2_margin' does not depend on any axioms
+'PolyaEffectiveK0.piece_b_delta_star_d2_d3' does not depend on any axioms
+'PolyaEffectiveK0.piece_b_morawetz_closure_constants' does not depend on any axioms
+'PolyaEffectiveK0.piece_b_q2_offdiag_sum_lt_half' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.piece_b_c1_geom_bound' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.piece_b_excision_margin' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.error_budget_three_parts' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.net_boundary_coeff_identity' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.theorem_effective_k0_dirichlet_polya_two_term' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.theorem_effective_k0_dirichlet_polya' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.max5_ge_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaEffectiveK0.theorem_five_component_dirichlet_polya' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolyaEffectiveK0.concrete_rat_consistency_witness' depends on axioms: [propext, Quot.sound]
+'PolyaEffectiveK0.concrete_five_component_rat_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

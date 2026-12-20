@@ -1,0 +1,5 @@
+[1/4] Exact rational core identities: PASS (mean=119/400, 4*mean=119/100, offdiag=191/400, net=-1/20)
+[2/4] C99 build and parity log: PASS (zero-libm certifier libc.so.6 ONLY, FMA=0, -O0 == -O2, cert=8044c72d7929..., corr=193e88147993...)
+[3/4] Lean 4 axiom & leanchecker audit: PASS (44/44 declarations, standard axioms only, leanchecker exit 0)
+[4/4] SHA-256 manifest verification: PASS (23/23 files verified)
+ALL CROSSCHECK GATES PASSED.

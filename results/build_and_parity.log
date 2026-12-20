@@ -1,0 +1,14 @@
+Build and parity verification summary
+1. code/certify_effective_k0_c99.c: compiled cleanly (-std=c99 -Wall -Wextra -Werror -frounding-math -fno-fast-math -ffp-contract=off -mno-fma -fno-builtin, NO -lm)
+   NEEDED: libc.so.6 ONLY (O0=libc.so.6, O2=libc.so.6)
+   FMA=0 (O0=0, O2=0)
+   -O0 == -O2 (byte-identical SHA-256: 8044c72d79292ca50aa1f295c68d20a6f06c46a1064407a28069a061bc13d457)
+   Output archived: results/certify_effective_k0_c99.txt
+2. code/verify_effective_k0_hankel_morawetz.c: compiled cleanly (-std=c99 -Wall -Wextra -Werror -D_XOPEN_SOURCE=700 -ffp-contract=off -mno-fma -lm)
+   FMA=0 (O0=0, O2=0)
+   -O0 == -O2 (byte-identical SHA-256: 193e88147993677e04d04018e82f3a6f84d9b34ab81161f373e92ea3caace1c9)
+   Output archived: results/verify_effective_k0_hankel_morawetz.txt
+3. code/verify_effective_k0_constants_exact.py (zero floats): PASS
+   Output archived: results/verify_effective_k0_constants_exact.txt
+4. code/verify_effective_k0_geometries.py (double-precision corroboration): PASS
+   Output archived: results/verify_effective_k0_geometries.txt
