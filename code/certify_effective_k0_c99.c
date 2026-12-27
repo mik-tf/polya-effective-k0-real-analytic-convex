@@ -1135,9 +1135,9 @@ static void certify_gate5_full_k0_bodies(void) {
                b.name, v_lo, v_hi, a_lo, a_hi, rin_lo, rm_hi,
                km_lo, kx_hi, m1_hi, m2_hi, b.rho.lo, mh_hi);
     }
-    printf("    --- Certified 5-Component Thresholds (log10 upper bounds & full K_0 enclosure) ---\n");
-    printf("    %-26s %2s %7s %7s %9s %8s %8s %23s\n",
-           "Body", "d", "10K_1", "K_B", "K_init+e", "K_A,err", "K_B,err", "Certified log10(K_0)");
+    printf("    --- Certified Unconditional Piece A Thresholds (Fermi-coordinate v1.1, log10 upper bounds) ---\n");
+    printf("    %-26s %2s %7s %9s %8s %25s\n",
+           "Body", "d", "10K_1'", "K_init+e'", "K_A,err'", "Certified log10(K_A,dom')");
 
     for (int bi = 0; bi < 6; ++bi) {
         Body b = bodies[bi];
@@ -1157,14 +1157,10 @@ static void certify_gate5_full_k0_bodies(void) {
             iv_add(iv_add(iv_pow_uint(b.k_max, 2), iv_pow_uint(M1_km, 2)),
                    iv_add(iv_div(b.M2, b.k_min), iv_div(iv_pt(4.0), iv_pow_uint(R1, 2)))));
 
-        Iv alpha_ct = iv_div(iv_pt(1.0), iv_mul(iv_pt(20.0), d_iv));
-        Iv one_plus_mr = iv_add(iv_pt(1.0), iv_div(b.M_h, b.rho));
-        Iv d32 = iv_mul(d_iv, iv_sqrt(d_iv));
-        Iv A2 = iv_div(iv_mul(iv_mul(iv_pt(32.0), d32), one_plus_mr),
-                       iv_mul(iv_mul(alpha_ct, e), b.rho));
-        Iv r2 = iv_min(iv_min(iv_div(b.rho, iv_pt(4.0)),
-                              iv_div(iv_pt(1.0), iv_mul(iv_pt(4.0), b.k_max))),
-                       iv_div(b.rho, iv_mul(iv_pt(32.0), one_plus_mr)));
+        /* Repaired Fermi-coordinate Link E parameters (v1.1) */
+        Iv H_an = iv_add(iv_pt(1.0), iv_div(b.M_h, b.rho));
+        Iv r_fermi = iv_div(b.rho, iv_mul(iv_pt(8192.0), iv_mul(iv_pow_uint(d_iv, 2), H_an)));
+        Iv A2 = iv_div(iv_mul(iv_pt(5000.0), iv_mul(iv_pow_uint(d_iv, 5), H_an)), b.rho);
 
         Iv kmin23 = iv_pow_rat(b.k_min, 2, 3);
         Iv K1_t1 = iv_mul(iv_pt(100.0), b.k_max);
@@ -1176,7 +1172,7 @@ static void certify_gate5_full_k0_bodies(void) {
         Iv l_10K1 = iv_log10(ten_K1);
 
         Iv c_an = iv_min(iv_div(iv_pt(1.0), iv_mul(iv_mul(iv_pt(50.0), e), A2)),
-                         iv_div(r2, iv_pt(16.0)));
+                         iv_div(r_fermi, iv_pt(224.0)));
         Iv c_net = iv_mul(iv_mul(iv_mul(iv_pt(0.5), c_hm), c_star), iv_mul(kmin23, c_an));
 
         /* Link D C_- */
@@ -1187,20 +1183,27 @@ static void certify_gate5_full_k0_bodies(void) {
                           iv_pow_uint(iv_pt(40336.0), (unsigned)m)),
                    kmin_m2m3));
 
-        /* Link E C_0, C_+^*, C_0^*, C_2, C_A */
+        /* Repaired Fermi Link E constants C_0', C_rep' (with (23d)^d), C_far', C_+^*' */
+        Iv dp1 = iv_pt((double)(d + 1));
         Iv C_0 = iv_mul(
-            iv_mul(iv_mul(iv_pt(640.0), d_iv),
-                   iv_mul(iv_pow_uint(iv_pt(2.0), (unsigned)(2 * m + d)),
-                          iv_pow_uint(iv_pt(6.0), (unsigned)m))),
-            iv_mul(iv_mul(iv_div(omega_d, omega_dm1), iv_fact(d)),
-                   iv_mul(iv_pow_uint(iv_mul(iv_pt(80.0), d_iv), (unsigned)d), b.area)));
+            iv_mul(iv_pt(3600.0),
+                   iv_mul(iv_pow_uint(iv_rat(102, 100), (unsigned)d),
+                          iv_mul(m_iv, iv_pow_uint(iv_rat(5, 2), (unsigned)m)))),
+            iv_mul(iv_mul(dp1, iv_fact(d - 1)),
+                   iv_mul(omega_d, iv_mul(iv_pow_uint(iv_div(iv_pt(16.0), pi), (unsigned)d), b.area))));
 
-        Iv C_plus_star = iv_add(
-            iv_mul(iv_pt(4.0), C_0),
-            iv_div(iv_mul(iv_mul(iv_mul(iv_pt(120.0), m_iv), omega_d),
-                          iv_mul(iv_pow_uint(iv_mul(iv_pt(3.0), b.R_max), (unsigned)d),
-                                 iv_pow_uint(iv_pt(24.0), (unsigned)m))),
-                   r2));
+        Iv C_rep = iv_mul(
+            iv_mul(iv_pt(32.0), iv_mul(m_iv, iv_pow_uint(iv_rat(4, 3), (unsigned)m))),
+            iv_mul(iv_mul(dp1, iv_div(iv_mul(omega_d, omega_d), omega_dm1)),
+                   iv_mul(iv_pow_uint(iv_mul(iv_pt(23.0), d_iv), (unsigned)d), b.area)));
+
+        Iv C_far = iv_div(
+            iv_mul(iv_mul(iv_pt(150000.0), iv_mul(m_iv, iv_pow_uint(iv_rat(5, 4), (unsigned)m))),
+                   iv_mul(iv_mul(dp1, iv_mul(omega_d, omega_d)),
+                          iv_pow_uint(iv_div(b.R_max, two_pi), (unsigned)d))),
+            r_fermi);
+
+        Iv C_plus_star = iv_add(iv_add(iv_mul(iv_pt(4.0), C_0), C_rep), C_far);
 
         Iv C_0_star = iv_add(
             iv_mul(b.vol, iv_pow_uint(iv_pt(2.0), (unsigned)(2 * m - d))),
@@ -1220,7 +1223,7 @@ static void certify_gate5_full_k0_bodies(void) {
                          iv_div(iv_mul(C_plus_star, kmin_m2m3), ten_K1));
         Iv C_3 = iv_mul(iv_mul(iv_pt((double)(m - 1)), iv_pow_uint(iv_pt(2.0), (unsigned)(m - 1))), C_TC);
 
-        /* Link G C_init, C_exp (exact Gamma(3d + 2m) = (3d + 2m - 1)!), K_{init+exp} */
+        /* Link G C_init, C_exp (exact Gamma(3d + 2m) = (3d + 2m - 1)!), K_{init+exp}' */
         Iv gamma_d2 = (d == 2) ? iv_pt(1.0) : iv_mul(iv_rat(1, 2), iv_sqrt(pi));
         Iv C_G = iv_add(iv_pt(1.0),
                         iv_mul(iv_pow_uint(iv_pt(2.0), (unsigned)(d - 1)),
@@ -1245,62 +1248,33 @@ static void certify_gate5_full_k0_bodies(void) {
         Iv l_K_ie = iv_div(iv_add(log10_sum_ie, iv_log10(iv_div(iv_pt(150.0), iv_mul(b_d, b.area)))),
                            iv_pt((double)(d - 1)));
 
-        /* K_{A,err} */
+        /* K_{A,err}' */
         Iv ratio_A = iv_div(iv_mul(iv_pt(150.0), C_A), iv_mul(b_d, b.area));
         Iv l_K_Aerr = (d == 2) ? iv_add(iv_log10(b.R_max), iv_mul(iv_pt(2.0), iv_log10(ratio_A)))
                                : iv_log10(ratio_A);
 
-        /* Piece B: c1_geom, delta_*, K_B, C_{GB}, K_{B,err} */
+        /* Piece B excision invariant (unconditional Step B2) */
         Iv c1_geom = iv_rat(d + 7, 4);
-        /* Choose the certified lower endpoint so c1_geom * delta_star <= 12/119 holds rigorously */
         Iv delta_raw = iv_min(iv_rat(1, 8), iv_div(iv_pt(12.0), iv_mul(iv_pt(119.0), c1_geom)));
         Iv delta_star = iv_pt(delta_raw.lo);
-        /* Non-circular mathematical invariant checks on excision */
         if (!(delta_star.lo > 0.0 && delta_star.hi <= 0.125 &&
               iv_mul(c1_geom, delta_star).hi <= iv_rat(12, 119).hi)) {
             fprintf(stderr, "FAIL Gate 5: excision invariant for %s\n", b.name);
             exit(502);
         }
-        int M_ibp = 3 * d + 13;
-        Iv kmaxR = iv_mul(b.k_max, b.R_max);
-        Iv kmaxR2 = iv_pow_uint(kmaxR, 2);
-        Iv d4 = iv_pow_uint(delta_star, 4);
 
-        Iv kb1 = iv_sub(iv_mul(iv_pt(4.0),
-                               iv_log10(iv_div(iv_mul(iv_pt(524288.0 * (double)d * (double)M_ibp), kmaxR2), d4))),
-                        iv_log10(b.R_max));
-        Iv kb3 = iv_sub(iv_mul(iv_rat(-d, 3), iv_log10(delta_star)), iv_log10(b.R_max));
-        Iv l_K_B = iv_max(kb1, kb3);
-        if (b.M1.hi > 0.0) {
-            Iv kb2 = iv_sub(iv_mul(iv_pt(4.0),
-                                   iv_log10(iv_div(iv_mul(b.M1, iv_pow_uint(b.R_max, 2)), delta_star))),
-                            iv_log10(b.R_max));
-            l_K_B = iv_max(l_K_B, kb2);
-        }
-
-        Iv M1R2 = iv_mul(b.M1, iv_pow_uint(b.R_max, 2));
-        Iv delta_72 = iv_pow_rat(delta_star, 7, 2);
-        Iv C_dloc = iv_mul(iv_div(iv_mul(iv_pt(4096.0), d32), delta_72), iv_add(kmaxR2, M1R2));
-        if (!(C_dloc.lo >= 4096.0)) {
-            fprintf(stderr, "FAIL Gate 5: C_dloc < 4096 for %s\n", b.name);
-            exit(503);
-        }
-        Iv C_GB = iv_mul(iv_mul(iv_pt(74.0), iv_sqrt(iv_div(b.R_max, iv_mul(b.r_in, delta_star)))), C_dloc);
-        Iv l_K_Berr = iv_sub(iv_mul(iv_pt(2.0), iv_log10(iv_mul(iv_pt(1350.0), C_GB))), iv_log10(b.R_max));
-
-        Iv l_K0 = iv_max(iv_max(l_10K1, l_K_B), iv_max(l_K_ie, iv_max(l_K_Aerr, l_K_Berr)));
-        /* Non-circular mathematical invariant check: l_K0 dominates all 5 components & is finite */
-        if (!(l_K0.hi >= l_10K1.hi && l_K0.hi >= l_K_B.hi && l_K0.hi >= l_K_ie.hi &&
-              l_K0.hi >= l_K_Aerr.hi && l_K0.hi >= l_K_Berr.hi &&
-              dbl_is_finite(l_K0.lo) && dbl_is_finite(l_K0.hi) && l_K0.lo <= l_K0.hi)) {
-            fprintf(stderr, "FAIL Gate 5: max5 invariant for %s\n", b.name);
+        Iv l_KA_dom = iv_max(l_10K1, iv_max(l_K_ie, l_K_Aerr));
+        if (!(l_KA_dom.hi >= l_10K1.hi && l_KA_dom.hi >= l_K_ie.hi && l_KA_dom.hi >= l_K_Aerr.hi &&
+              dbl_is_finite(l_KA_dom.lo) && dbl_is_finite(l_KA_dom.hi) && l_KA_dom.lo <= l_KA_dom.hi)) {
+            fprintf(stderr, "FAIL Gate 5: Piece A dominance invariant for %s\n", b.name);
             exit(504);
         }
-        printf("    %-26s %2d %7.2f %7.2f %9.2f %8.2f %8.2f [%9.4f, %9.4f]\n",
-               b.name, d, l_10K1.hi, l_K_B.hi, l_K_ie.hi, l_K_Aerr.hi, l_K_Berr.hi,
-               l_K0.lo, l_K0.hi);
+        printf("    %-26s %2d %7.2f %9.2f %8.2f [%9.4f, %9.4f]\n",
+               b.name, d, l_10K1.hi, l_K_ie.hi, l_K_Aerr.hi,
+               l_KA_dom.lo, l_KA_dom.hi);
     }
-    printf("    PASS: All 6 benchmark 2D/3D bodies self-certified (geometry + all 5 K_0 components) in outward-rounded intervals.\n");
+    printf("    PASS: All 6 benchmark 2D/3D bodies self-certified (geometry + unconditional Piece A thresholds K_A,dom') in outward-rounded intervals.\n");
+    printf("    NOTE: Combined K_0 = max(K_A,dom', K_B, K_B,err) is conditional on Hypothesis (H-GB) (Section 3 of paper.md).\n");
 }
 
 int main(void) {

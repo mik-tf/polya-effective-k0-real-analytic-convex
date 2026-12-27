@@ -7,9 +7,10 @@ Flags: -std=c99 -Wall -Wextra -Werror -frounding-math -fno-fast-math -ffp-contra
 NEEDED(-O0)=libc.so.6
 NEEDED(-O2)=libc.so.6
 FMA=0 (objdump -d O0=0, O2=0)
-CERT_SHA256(-O0)=8044c72d79292ca50aa1f295c68d20a6f06c46a1064407a28069a061bc13d457
-CERT_SHA256(-O2)=8044c72d79292ca50aa1f295c68d20a6f06c46a1064407a28069a061bc13d457
-Parity: -O0 == -O2 (byte-identical)
+CERT_SHA256(-O0)=b1281c92628e18211874f3801788db929501278dcba84ab4dce76315a8c292ec
+CERT_SHA256(-O2)=b1281c92628e18211874f3801788db929501278dcba84ab4dce76315a8c292ec
+CERT_SHA256(-UBSan)=b1281c92628e18211874f3801788db929501278dcba84ab4dce76315a8c292ec
+Parity: -O0 == -O2 == UBSan (byte-identical)
 
 [Corroborator]
 Source: code/verify_effective_k0_hankel_morawetz.c
