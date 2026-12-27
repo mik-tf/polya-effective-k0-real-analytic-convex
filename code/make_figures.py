@@ -138,16 +138,39 @@ def bessel_jy_half(m, t):
 
 
 def fig1_wedge_two_constants():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.15, 2.95), gridspec_kw={"width_ratios": [1.05, 1.05]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.15, 2.95), gridspec_kw={"width_ratios": [1.14, 1.00]})
 
     r_in, r_out = 0.5, 2.0
     alpha_minus_deg = 12.0
     top_deg = 67.5
 
+    # Exact uniform elliptic region E_k = {1/2 <= |z|/k <= 2, Im z > 0, Re(-z^2) >= k^2/6}
+    x_in_e = math.sqrt(1.0 / 24.0)
+    y_in_e = math.sqrt(5.0 / 24.0)
+    x_out_e = math.sqrt(23.0 / 12.0)
+    y_out_e = math.sqrt(25.0 / 12.0)
+    th_out_r = math.atan2(y_out_e, x_out_e)
+    th_out_l = math.pi - th_out_r
+    th_in_r = math.atan2(y_in_e, x_in_e)
+    th_in_l = math.pi - th_in_r
+
+    t_outer = np.linspace(th_out_r, th_out_l, 120)
+    x_hyp_l = np.linspace(-x_out_e, -x_in_e, 60)
+    y_hyp_l = np.sqrt(x_hyp_l ** 2 + 1.0 / 6.0)
+    t_inner = np.linspace(th_in_l, th_in_r, 80)
+    x_hyp_r = np.linspace(x_in_e, x_out_e, 60)
+    y_hyp_r = np.sqrt(x_hyp_r ** 2 + 1.0 / 6.0)
+
+    ek_x = np.concatenate([r_out * np.cos(t_outer), x_hyp_l, r_in * np.cos(t_inner), x_hyp_r])
+    ek_y = np.concatenate([r_out * np.sin(t_outer), y_hyp_l, r_in * np.sin(t_inner), y_hyp_r])
+    ek_pts = np.column_stack([ek_x, ek_y])
+
+    ax1.add_patch(Polygon(ek_pts, closed=True, facecolor="#E0F2FE", edgecolor=TEAL,
+                          lw=0.95, ls="-.", alpha=0.58, zorder=1))
     ax1.add_patch(Wedge((0, 0), r_out, top_deg, 90.0, width=r_out - r_in,
                         facecolor=LIGHT_TEAL, edgecolor=TEAL, lw=1.1, alpha=0.85, zorder=2))
     ax1.add_patch(Wedge((0, 0), r_out, -alpha_minus_deg, top_deg, width=r_out - r_in,
-                        facecolor=LIGHT_BLUE, edgecolor=NAVY, lw=1.1, alpha=0.65, zorder=1))
+                        facecolor=LIGHT_BLUE, edgecolor=NAVY, lw=1.05, alpha=0.55, zorder=1))
     ax1.add_patch(Wedge((0, 0), r_out, -alpha_minus_deg, 0.0, width=r_out - r_in,
                         facecolor=LIGHT_AMBER, edgecolor=AMBER, lw=0.9, alpha=0.78, zorder=2))
     ax1.add_patch(Circle((0.0, 1.0), 0.25, facecolor="none", edgecolor=CRIMSON, lw=1.25, ls="--", zorder=4))
@@ -166,24 +189,25 @@ def fig1_wedge_two_constants():
     ax1.plot([0, 2.04 * math.cos(math.radians(top_deg))], [0, 2.04 * math.sin(math.radians(top_deg))],
              color=TEAL, lw=1.0, ls="-", zorder=3)
 
-    ax1.scatter([0.0, 1.0], [1.0, 0.0], color=[CRIMSON, NAVY], s=26, zorder=6)
-    ax1.text(-0.52, 0.96, r"$ik$", color=CRIMSON, fontsize=8.4, fontweight="bold", zorder=7)
-    ax1.text(1.08, 0.07, r"$k+i0$", color=NAVY, fontsize=8.5, fontweight="bold", zorder=7)
-    ax1.text(0.18, 1.54, r"$W_k^{\mathrm{top}}$", color=TEAL, fontsize=9.0, fontweight="bold", zorder=7)
-    ax1.text(1.04, 1.04, r"$W_k^{\mathrm{interp}}$", color=NAVY, fontsize=9.0, fontweight="bold", zorder=7)
-    ax1.text(-0.50, 1.32, r"$\mathcal{D}_k$", color=CRIMSON, fontsize=8.8, zorder=7)
-    ax1.text(1.42, -0.26, r"$-\alpha_-$", color=AMBER, fontsize=8.6, zorder=7)
-    ax1.text(0.05, -0.89, r"ess. ray $e^{-i\pi/8}\mathbb{R}_+$", color=CRIMSON, fontsize=7.6, zorder=7)
-    ax1.annotate(r"$\tau_0=-k^2$", xy=(0.76, 0.65), xytext=(1.03, 0.49),
+    ax1.scatter([0.0, 1.0], [1.0, 0.0], color=[CRIMSON, NAVY], s=24, zorder=6)
+    ax1.text(-0.56, 0.94, r"$ik$", color=CRIMSON, fontsize=8.3, fontweight="bold", zorder=7)
+    ax1.text(1.08, 0.07, r"$k+i0$", color=NAVY, fontsize=8.3, fontweight="bold", zorder=7)
+    ax1.text(0.14, 1.54, r"$W_k^{\mathrm{top}}$", color=TEAL, fontsize=8.7, fontweight="bold", zorder=7)
+    ax1.text(-1.12, 1.50, r"$\mathcal{E}_k$", color=TEAL, fontsize=9.2, fontweight="bold", zorder=7)
+    ax1.text(1.22, 0.80, r"$W_k^{\mathrm{interp}}$", color=NAVY, fontsize=8.5, fontweight="bold", zorder=7)
+    ax1.text(-0.56, 1.30, r"$\mathcal{D}_k$", color=CRIMSON, fontsize=8.6, zorder=7)
+    ax1.text(1.38, -0.26, r"$-\alpha_-$", color=AMBER, fontsize=8.4, zorder=7)
+    ax1.text(-0.18, -0.89, r"ess. ray $e^{-i\pi/8}\mathbb{R}_+$", color=CRIMSON, fontsize=7.5, zorder=7)
+    ax1.annotate(r"$\tau_0=-k^2$", xy=(0.76, 0.65), xytext=(1.02, 0.44),
                  arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=0.85, shrinkA=1, shrinkB=2),
-                 fontsize=7.6, color=CRIMSON, zorder=7)
+                 fontsize=7.5, color=CRIMSON, zorder=7)
 
-    ax1.set_xlim(-0.58, 2.26)
+    ax1.set_xlim(-1.54, 2.26)
     ax1.set_ylim(-0.98, 2.15)
     ax1.set_aspect("equal")
     ax1.set_xlabel(r"$\mathrm{Re}(z)/k$")
     ax1.set_ylabel(r"$\mathrm{Im}(z)/k$")
-    ax1.set_title(r"(a) Spectral wedges and arc", pad=6)
+    ax1.set_title(r"(a) Spectral regions and arc", pad=6)
     ax1.grid(True)
 
     s_vals = np.linspace(1.0, 1.8, 200)
@@ -198,20 +222,20 @@ def fig1_wedge_two_constants():
     ax2.scatter([1.0, 1.5], [1.0 / 3.0, 0.0], color=[TEAL, CRIMSON], s=30, zorder=5)
 
     ax2.annotate(r"$s=1$: $e^{-c_{\mathrm{net}} k^{1/3}}$",
-                 xy=(1.0, 1.0 / 3.0), xytext=(1.13, 0.36),
+                 xy=(1.0, 1.0 / 3.0), xytext=(1.07, 0.365),
                  arrowprops=dict(arrowstyle="-|>", color=TEAL, lw=1.0, shrinkA=0, shrinkB=2),
-                 fontsize=8.3, color=TEAL)
+                 fontsize=7.8, color=TEAL)
     ax2.annotate("Critical $s=3/2$\n(decay vanishes)",
                  xy=(1.5, 0.0), xytext=(1.53, 0.145),
                  arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=1.0, shrinkA=1, shrinkB=2),
-                 fontsize=7.5, color=CRIMSON, ha="left")
-    ax2.text(1.53, -0.152, r"$C^\infty$ barrier ($s>3/2$)", fontsize=7.0, color=CRIMSON, ha="left")
+                 fontsize=7.4, color=CRIMSON, ha="left")
+    ax2.text(1.53, -0.152, r"$C^\infty$ barrier ($s>3/2$)", fontsize=6.9, color=CRIMSON, ha="left")
 
-    ax2.set_xlim(0.95, 2.08)
+    ax2.set_xlim(0.95, 2.12)
     ax2.set_ylim(-0.185, 0.45)
     ax2.set_xlabel(r"Boundary Gevrey index $s$")
     ax2.set_ylabel(r"Net exponent $1/s - 2/3$")
-    ax2.set_title(r"(b) Two-Constants exponent vs. $s$", pad=6)
+    ax2.set_title(r"(b) Net exponent vs. Gevrey $s$", pad=6)
     ax2.grid(True)
 
     fig.tight_layout(pad=0.95, w_pad=1.4)
